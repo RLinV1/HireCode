@@ -1,0 +1,22 @@
+{
+  "id": "typescript-search",
+  "title": "Match multiple terms in product search",
+  "language": "TypeScript",
+  "summary": "Find products by case-insensitive terms across their names and categories.",
+  "kind": "feature",
+  "entry": "src/catalog/matchesQuery.ts",
+  "steps": [
+    {
+      "title": "Trace the catalog search",
+      "body": "Follow searchCatalog into matchesQuery. The catalog already filters products in their original order. The matcher currently treats the entire query as a single phrase."
+    },
+    {
+      "title": "Run the starter tests",
+      "body": "Run npm test. Single terms and blank queries already work. Multi-term tests expose the missing behavior."
+    },
+    {
+      "title": "Match every search term",
+      "body": "Normalize the query, split it on whitespace, and discard empty terms. Check every term against the normalized name and category, then rerun npm test."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "support-logging-exercise",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "tsc -p tsconfig.json && node --test test/tickets.test.cjs test/requestLogger.test.cjs",
+    "diagnostic": "tsc -p tsconfig.json && node diagnostic.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}

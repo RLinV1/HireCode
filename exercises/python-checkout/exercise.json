@@ -1,0 +1,22 @@
+{
+  "id": "python-checkout",
+  "title": "Free shipping at the threshold",
+  "language": "Python",
+  "summary": "Fix the checkout shipping boundary at exactly 5,000 cents.",
+  "kind": "bug",
+  "entry": "checkout/shipping.py",
+  "steps": [
+    {
+      "title": "Trace the quote",
+      "body": "Read README.md, checkout/routes.py and checkout/shipping.py. Find the shared policy."
+    },
+    {
+      "title": "Reproduce the boundary",
+      "body": "Run the public tests. test_shipping_threshold_through_route fails only at 5,000 cents: 499 != 0. Adjacent cases 4,999 and 5,001 establish the inclusive boundary."
+    },
+    {
+      "title": "Fix and verify",
+      "body": "In checkout/shipping.py change subtotal_cents > FREE_SHIPPING_CENTS to subtotal_cents >= FREE_SHIPPING_CENTS. Run all four tests: shipping for 4,999/5,000/5,001 must be 499/0/0. The route already delegates to the shared policy."
+    }
+  ]
+}

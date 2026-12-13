@@ -1,0 +1,22 @@
+{
+  "id": "typescript-usage",
+  "title": "Summarize metered usage for billing",
+  "language": "TypeScript",
+  "summary": "Total billable units per customer while handling duplicate meter events.",
+  "kind": "feature",
+  "entry": "src/billing/summarizeUsage.ts",
+  "steps": [
+    {
+      "title": "Read the billing contract",
+      "body": "Follow buildDailyReport into summarizeUsage. The report filters by day before the summary sees any events. An event ID can appear again in the filtered list, even under a different customer."
+    },
+    {
+      "title": "Check the starter behavior",
+      "body": "Run npm test. Empty reports and single readings already work. Tests for aggregation, duplicate deliveries, and report order show the missing behavior."
+    },
+    {
+      "title": "Aggregate first deliveries",
+      "body": "Walk the filtered events once. Use a set of seen event IDs and a map of customer totals. Skip an already seen event before touching its customer total, then emit the map entries in insertion order. Rerun npm test."
+    }
+  ]
+}

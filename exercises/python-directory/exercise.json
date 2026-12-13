@@ -1,0 +1,22 @@
+{
+  "id": "python-directory",
+  "title": "Add a safe public staff directory export",
+  "language": "Python",
+  "summary": "Publish opted-in profiles with an explicit field allowlist at the directory's public boundary.",
+  "kind": "security",
+  "entry": "directory/export.py",
+  "steps": [
+    {
+      "title": "Trace the two callers",
+      "body": "Read README.md, directory/routes.py, and directory/roster.py. Identify which caller serves the public feed and which caller reads the staff cards."
+    },
+    {
+      "title": "Review the public contract",
+      "body": "Run the tests and compare the expected public keys with the staff card fields. Verify the rules for affirmative consent and for records created before consent was collected."
+    },
+    {
+      "title": "Implement the public projection",
+      "body": "Complete public_profiles with a fresh dictionary for each eligible record. Check exact key sets, source order, and the staff caller with the full test suite."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Workbench | HireCode</title>
+  <link href="/style.css" rel="stylesheet"/>
+  <link rel="icon" href="/hirecode.svg">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
+  <script defer="" src="/app.js">
+  </script>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/" aria-label="HireCode home"><span class="brand-mark" aria-hidden="true"></span>HireCode</a>
+   <div class="topbar-actions">
+    <a class="button secondary" id="browse-exercises" href="/exercises">Browse exercises</a>
+    <a class="button secondary" href="/#account" id="account-link">Account</a>
+    <button class="button secondary" id="import-toggle" aria-controls="import-panel" aria-expanded="false">
+     Import exercise
+    </button>
+   </div>
+   <button class="button secondary theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+  </header>
+  <main>
+   <section class="import-panel" hidden="" id="import-panel">
+    <div>
+     <h2>
+      Bring your own ticket
+     </h2>
+     <p>
+      Import an exercise JSON file, review the candidate package, then create a shareable revision.
+     </p>
+     <input accept=".json,application/json" aria-label="Choose exercise JSON" id="import-file" type="file"/>
+     <div id="import-preview">
+     </div>
+    </div>
+    <div class="publish-note">
+     <strong>
+      Before you publish
+     </strong>
+     <p id="publish-visibility">
+      Your exercise will be listed in the exercise catalog for anyone who can access this installation. They can open the ticket and its uploaded files from the catalog or the revision link. Include only files you have permission to share. Remove secrets and private data.
+     </p>
+     <button class="button primary" disabled="" id="publish" aria-describedby="publish-visibility">
+      Create revision link
+     </button>
+     <button class="button secondary" id="import-close">
+      Close
+     </button>
+    </div>
+   </section>
+   <section aria-label="Interview workbench" class="workspace" hidden="" id="workspace">
+    <div class="work-heading">
+     <div>
+      <div class="ticket-meta">
+       <span id="language">
+       </span>
+       <span id="kind">
+       </span>
+       <span id="difficulty" hidden></span>
+      </div>
+      <h1 id="ticket-title">
+      </h1>
+     </div>
+     <div class="work-actions">
+      <button class="button secondary" id="download">
+       Download JSON
+      </button>
+      <button class="button secondary" id="share">
+       Share revision
+      </button>
+      <button class="button primary" id="run">
+       Run tests
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </button>
+     </div>
+    </div>
+    <div class="modebar">
+     <div aria-label="Workbench mode" class="segmented">
+      <button aria-pressed="true" class="active" id="practice">
+       Practice
+      </button>
+      <button aria-pressed="false" id="demo">
+       Guided demo
+      </button>
+     </div>
+     <span class="muted" id="saved-state" role="status">
+      Edits saved in this browser
+     </span>
+     <button class="text-button" id="reset">
+      Reset files
+     </button>
+     <div id="checkpoint-actions" hidden>
+      <button class="text-button" id="save-checkpoint">Save checkpoint</button>
+      <button class="text-button" id="restore-checkpoint">Restore checkpoint</button>
+     </div>
+    </div>
+    <div class="demo-panel" hidden="" id="demo-panel">
+     <div>
+      <span class="muted" id="step-position">
+      </span>
+      <h3 id="step-title">
+      </h3>
+      <p id="step-body">
+      </p>
+     </div>
+     <div class="step-actions">
+      <button class="button secondary" id="step-back">
+       Previous
+      </button>
+      <button class="button secondary" id="step-next">
+       Next step
+      </button>
+     </div>
+    </div>
+    <nav aria-label="Workspace panels" class="mobile-tabs">
+     <button data-view="files">
+      Files
+     </button>
+     <button class="active" data-view="code">
+      Code
+     </button>
+     <button data-view="assistant">
+      Assistant
+     </button>
+     <button data-view="results">
+      Results
+     </button>
+    </nav>
+    <div class="work-grid" data-view="code">
+     <aside class="files-pane">
+      <div class="pane-heading">
+       <h3>
+        Repository
+       </h3>
+       <button class="text-button" id="readme">
+        Read ticket
+       </button>
+      </div>
+      <div class="file-list" id="file-list">
+      </div>
+      <p class="file-note">
+       Your changes stay on this device until you download or publish a revision.
+      </p>
+     </aside>
+     <section class="code-pane">
+      <div class="editor-heading">
+       <span id="file-name">
+       </span>
+       <span class="muted" id="file-modified">
+       </span>
+      </div>
+      <article class="readme-content" hidden="" id="readme-content">
+      </article>
+      <div class="editor-wrap" id="editor-wrap">
+       <pre aria-hidden="true" id="line-numbers">1</pre>
+       <textarea aria-label="Source code editor" autocapitalize="off" autocomplete="off" id="editor" spellcheck="false" wrap="off"></textarea>
+      </div>
+      <section aria-label="Test results" class="results-pane">
+       <div class="pane-heading">
+        <h3>
+         Test results
+        </h3>
+        <span class="test-state" id="test-state">
+         Not run
+        </span>
+       </div>
+       <pre id="test-output">Run the starter tests to establish your baseline.
+Results always come from the configured local runner.</pre>
+      </section>
+     </section>
+     <aside class="assistant-pane">
+      <div class="pane-heading">
+       <h3>
+        Repo assistant
+       </h3>
+      </div>
+      <p class="assistant-intro" hidden>
+       Follow the evidence. Ask about the current files, then inspect the citations.
+      </p>
+      <div aria-live="polite" class="messages" id="messages">
+       <div class="assistant-message">
+        Where does this behavior live? Start by tracing the request from its entry point.
+       </div>
+      </div>
+      <form id="ask-form">
+       <label for="question" id="question-label">
+        Ask about this repository
+       </label>
+       <textarea id="question" placeholder="Trace this request and cite the files…" required="" rows="3"></textarea>
+       <div class="ask-footer">
+        <span id="agent-hint">
+         Uses your current files and latest test results
+        </span>
+        <button class="button secondary" id="ask" type="submit">
+         Ask assistant
+        </button>
+       </div>
+      </form>
+     </aside>
+    </div>
+   </section>
+   <p aria-live="polite" class="global-status" id="global-status" role="status">
+   </p>
+   <footer>
+    HireCode
+    <a hidden="" href="https://github.com">
+     Source
+    </a>
+   </footer>
+  </main>
+  <dialog id="provider-dialog" aria-labelledby="provider-title">
+   <form id="provider-form" autocomplete="off">
+    <h2 id="provider-title">AI provider settings</h2>
+    <label for="provider-select">Provider</label>
+    <select id="provider-select" aria-describedby="provider-note">
+     <option value="default">Installation default</option>
+     <option value="openai">OpenAI</option>
+     <option value="ollama">Ollama</option>
+    </select>
+    <div id="provider-model-field" hidden>
+     <label for="provider-model">Model ID</label>
+     <input id="provider-model" type="text" spellcheck="false" maxlength="200">
+    </div>
+    <div id="provider-key-field" hidden>
+     <label for="provider-key">OpenAI API key</label>
+     <input id="provider-key" type="password" spellcheck="false" maxlength="512" autocomplete="off" aria-describedby="provider-note">
+    </div>
+    <p id="provider-note">Use the local Codex CLI or the model server configured for this installation.</p>
+    <p id="provider-feedback" role="status"></p>
+    <div class="provider-actions">
+     <button class="button secondary" id="provider-cancel" type="button">Cancel</button>
+     <button class="button primary" id="provider-submit" type="submit">Use provider</button>
+    </div>
+   </form>
+  </dialog>
+ </body>
+</html>

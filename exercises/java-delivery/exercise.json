@@ -1,0 +1,22 @@
+{
+  "id": "java-delivery",
+  "title": "Fix weekend delivery estimates",
+  "language": "Java",
+  "summary": "Correct a Spring Boot delivery estimate that counts Saturdays and Sundays as transit days.",
+  "kind": "bug",
+  "entry": "src/main/java/lab/delivery/DeliveryController.java",
+  "steps": [
+    {
+      "title": "Trace the estimate",
+      "body": "Follow GET /delivery/estimate from DeliveryController to DeliveryCalendar. Compare a one-day estimate starting on Thursday with one starting on Friday."
+    },
+    {
+      "title": "Check which dates consume transit days",
+      "body": "Run Maven tests. Friday plus one business day should land on Monday. Saturday plus one business day should also land on Monday. With zero transit days, return the ship date even on a weekend."
+    },
+    {
+      "title": "Count weekdays as you advance",
+      "body": "Advance one calendar date at a time and count it only if it is Monday through Friday. Keep the ship date outside the count, then rerun the suite."
+    }
+  ]
+}

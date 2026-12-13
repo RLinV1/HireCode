@@ -1,0 +1,22 @@
+{
+  "id": "java-bookings",
+  "title": "Fix back-to-back room bookings",
+  "language": "Java",
+  "summary": "Correct overlap detection for adjacent bookings in a Spring Boot room availability API.",
+  "kind": "bug",
+  "entry": "src/main/java/lab/bookings/BookingController.java",
+  "steps": [
+    {
+      "title": "Trace the availability check",
+      "body": "Follow GET /rooms/{room}/availability from BookingController through the room lookup to Booking.overlaps. The seeded Cedar booking is 10:00 to 11:00."
+    },
+    {
+      "title": "Check both interval boundaries",
+      "body": "Run Maven tests. A request from 09:30 to 10:00 or 11:00 to 11:30 should be available. An interval that actually intersects the existing booking must still be unavailable."
+    },
+    {
+      "title": "Fix the overlap predicate",
+      "body": "Use strict comparisons in Booking.overlaps. A request overlaps when it starts before the existing booking ends and the existing booking starts before the request ends. Re-run the suite to check adjacency, genuine overlaps, room isolation, and invalid times."
+    }
+  ]
+}

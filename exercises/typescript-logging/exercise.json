@@ -1,0 +1,22 @@
+{
+  "id": "typescript-logging",
+  "title": "Keep private ticket content out of logs",
+  "language": "TypeScript",
+  "summary": "Replace broad request logging with the approved metadata contract.",
+  "kind": "security",
+  "entry": "src/logging/requestLogger.ts",
+  "steps": [
+    {
+      "title": "Read the contract",
+      "body": "README.md permits requestId, route and status only. Trace the ticket handler into the shared logger."
+    },
+    {
+      "title": "Capture evidence",
+      "body": "Run the public tests. Exact-record assertions show body and futurePrivateField appear outside the contract. Both markers are synthetic. The route response already passes."
+    },
+    {
+      "title": "Remediate defensively",
+      "body": "In logRequest replace JSON.stringify(request) with JSON.stringify({requestId: request.requestId, route: request.route, status: request.status}). Compile and run all three tests. Exact keys must match the allowlist, synthetic private markers must be absent, and the 201 response retains its ticket text."
+    }
+  ]
+}

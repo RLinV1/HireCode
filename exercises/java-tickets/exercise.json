@@ -1,0 +1,22 @@
+{
+  "id": "java-tickets",
+  "title": "Filter tickets by status",
+  "language": "Java",
+  "summary": "Add an optional status filter before pagination in a Spring Boot API.",
+  "kind": "feature",
+  "entry": "src/main/java/lab/tickets/TicketController.java",
+  "steps": [
+    {
+      "title": "Inspect the endpoint",
+      "body": "Trace GET /tickets through the controller and repository. Read the error convention and ordering tests."
+    },
+    {
+      "title": "Specify filtered pages",
+      "body": "Run Maven tests. The filter test expects OPEN IDs 1,3 with total 3 and page 1 containing ID 5. The starter returns all statuses and accepts invalid values."
+    },
+    {
+      "title": "Implement and verify",
+      "body": "Accept optional String status in TicketController; parse with TicketStatus.valueOf when non-null, preserving the existing IllegalArgumentException -> 400 convention. Pass the enum to repository.find. First derive matches = tickets.stream().filter(t -> status == null || t.status() == status).toList(); then start = min((long) page * size, matches.size()), slice matches and set total to matches.size(). Run all five tests: OPEN page 0 IDs 1,3 total 3; page 1 ID 5; CLOSED total 2; invalid statuses 400; unfiltered order unchanged."
+    }
+  ]
+}

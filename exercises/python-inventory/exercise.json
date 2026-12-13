@@ -1,0 +1,22 @@
+{
+  "id": "python-inventory",
+  "title": "Report available inventory across warehouses",
+  "language": "Python",
+  "summary": "Add a per-SKU inventory summary that accounts for reservations at each warehouse.",
+  "kind": "feature",
+  "entry": "inventory/availability.py",
+  "steps": [
+    {
+      "title": "Find the stock calculation",
+      "body": "Trace inventory/routes.py to inventory/availability.py. Read inventory/models.py for the stock record and README.md for the summary contract."
+    },
+    {
+      "title": "Check how reservations affect totals",
+      "body": "Run the tests and inspect the over-reserved warehouse example. Calculate what each warehouse contributes before totaling the rows for one SKU."
+    },
+    {
+      "title": "Group stock by SKU",
+      "body": "Implement the availability summary in the service, reuse the existing per-warehouse calculation, and verify the report through the route. Check ordering, empty stock, and the existing warehouse view."
+    }
+  ]
+}

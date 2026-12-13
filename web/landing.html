@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice AI-assisted coding interviews in existing Python, TypeScript, and Java applications.">
+  <title>HireCode | Practice AI coding interviews</title>
+  <link rel="icon" href="/hirecode.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
+  <script src="/landing.js" defer></script>
+  <script src="/city.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HireCode home"><span class="brand-mark" aria-hidden="true"></span>HireCode</a>
+      <nav aria-label="Main navigation">
+        <a href="/exercises">Exercises</a>
+        <a href="#demo">Demo</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button secondary theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+        <button class="text-button" type="button" id="account-button">Log in</button>
+        <button class="button primary" type="button" id="signup-button">Sign up</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-copy">
+        <a class="creator" href="https://github.com/RLinV1/HireLoop">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="8" width="14" height="10" rx="5" transform="rotate(-38 9 13)"/><rect x="8" y="6" width="14" height="10" rx="5" transform="rotate(-38 15 11)"/></svg>
+          From the creator of HireLoop
+        </a>
+        <h1 id="hero-title">Practice <span>AI coding interviews.</span></h1>
+        <p>Pick a ticket in a Python, TypeScript, or Spring Boot repo. Ask AI about the code, review its edits, and run the tests.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/exercises">Start practicing <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#demo"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.4"/><path d="m8 6.5 5.5 3.5L8 13.5Z" fill="currentColor" stroke="none"/></svg>Watch the demo</a>
+        </div>
+        <p class="hero-note">Practice 9 exercises as a guest. A free account unlocks 3 more.</p>
+      </div>
+      <div class="city" aria-hidden="true">
+        <canvas id="city-board"></canvas>
+        <canvas id="city-signals"></canvas>
+      </div>
+    </section>
+
+    <section class="section container practice-grid" id="exercises" aria-labelledby="landing-search-label">
+      <div class="section-intro">
+        <h2 id="landing-search-label">Find your next ticket.</h2>
+        <p>Fix a bug, review a security change, or build a feature in a working codebase. Each exercise includes a README, tests, and a guided walkthrough.</p>
+        <form class="landing-search" action="/exercises" method="get" role="search" aria-label="Exercise catalog">
+          <label class="sr-only" for="landing-search">Search exercises</label>
+          <div class="landing-search-fields">
+            <input id="landing-search" type="search" name="q" placeholder="Title, language, or task type" autocomplete="off">
+            <button class="button primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+      <figure class="preview" aria-labelledby="preview-title">
+        <figcaption class="preview-title">
+          <span id="preview-title">Python checkout</span>
+          <span class="preview-caption">Guided example</span>
+        </figcaption>
+        <div class="preview-content">
+          <p class="ticket"><span>Ticket</span> Make shipping free at exactly $50.</p>
+          <div class="trace" aria-label="Call path from checkout route to policy and test">
+            <span>routes.py</span><i aria-hidden="true"></i><span>shipping.py</span><i aria-hidden="true"></i><span>test_boundary.py</span>
+          </div>
+          <div class="editor">
+            <p class="editor-tab">checkout/shipping.py</p>
+            <pre><code><span class="line"><span class="line-number" aria-hidden="true">01</span><span class="constant">FREE_SHIPPING_CENTS</span> = <span class="value">5000</span></span>
+<span class="line"><span class="line-number" aria-hidden="true">02</span><span class="syntax">def</span> <span class="function">shipping_cents</span>(subtotal_cents):</span>
+<span class="line change"><span class="line-number" aria-hidden="true">03</span>    <span class="syntax">if</span> subtotal_cents <strong id="operator">&gt;</strong> FREE_SHIPPING_CENTS:</span>
+<span class="line"><span class="line-number" aria-hidden="true">04</span>        <span class="syntax">return</span> <span class="value">0</span></span>
+<span class="line"><span class="line-number" aria-hidden="true">05</span>    <span class="syntax">return</span> STANDARD_SHIPPING_CENTS</span></code></pre>
+          </div>
+          <div class="result" data-state="ready">
+            <div>
+              <p class="result-title" id="result-title">Boundary test</p>
+              <p class="result-detail" id="result-detail">$50.00 subtotal → expected $0 shipping</p>
+            </div>
+            <button type="button" class="button trace-button" id="trace-button">Trace the fix <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="sr-only" id="trace-status" role="status"></p>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="container demo-grid">
+        <div class="section-intro">
+          <h2 id="demo-title">Watch a fix take shape.</h2>
+          <p>Follow the $50 shipping ticket in the workbench, from the first failing test to a verified patch.</p>
+          <ol class="workflow">
+            <li>Read the ticket and trace the call path.</li>
+            <li>Run the tests to reproduce the failure.</li>
+            <li>Review the patch and rerun the suite.</li>
+          </ol>
+        </div>
+        <div class="demo-media">
+          <video controls playsinline preload="none" poster="/media/demo-poster.png" aria-label="Python checkout exercise walkthrough">
+            <source src="/media/interview-demo.webm" type="video/webm">
+            <track kind="captions" src="/media/demo.vtt" srclang="en" label="English" default>
+          </video>
+          <p>Python checkout walkthrough <a href="/workbench?exercise=python-checkout">Try this exercise <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-intro">
+        <h2 id="pricing-title">Practice on your terms.</h2>
+        <p>Every plan includes the full workbench. Pro adds checkpoints you can reopen across browsers.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>9 guest exercises and 3 more with a free account</li>
+            <li>Drafts autosave in your browser</li>
+            <li>Import your own exercises</li>
+            <li>AI assistance with your configured provider</li>
+          </ul>
+          <a class="button secondary" href="/exercises">Start practicing <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="plan pro">
+          <h3>Pro</h3>
+          <p class="price" id="pro-price">Checking billing availability…</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Save practice checkpoints to your account</li>
+            <li>Reopen checkpoints when signed in on another browser</li>
+          </ul>
+          <button class="button primary" type="button" id="upgrade" disabled>Get Pro <span aria-hidden="true">→</span></button>
+          <p id="pro-active" hidden>Pro is active on your account.</p>
+          <p id="billing-status" class="form-status" role="status"></p>
+        </article>
+      </div>
+      <p class="pricing-note">AI usage depends on your connected provider. Native test runs require a configured runtime.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>HireCode</a>
+      <a href="/workbench">Open workbench <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-heading">
+      <h2 id="account-title">Log in</h2>
+      <form method="dialog"><button type="submit" class="text-button">Close</button></form>
+    </div>
+    <form id="auth-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256">
+      <button class="button primary" id="auth-submit" type="submit">Log in</button>
+      <button class="text-button switch" id="auth-switch" type="button">Create an account</button>
+    </form>
+    <div id="account-details" hidden>
+      <p id="account-email"></p>
+      <p id="account-plan"></p>
+      <button class="button secondary" id="manage-billing" type="button" hidden>Manage billing</button>
+      <button class="text-button" id="logout" type="button">Log out</button>
+    </div>
+    <p id="auth-status" class="form-status" role="status"></p>
+  </dialog>
+</body>
+</html>

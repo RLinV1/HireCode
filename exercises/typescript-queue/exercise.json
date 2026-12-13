@@ -1,0 +1,22 @@
+{
+  "id": "typescript-queue",
+  "title": "Dispatch equal-priority jobs in arrival order",
+  "language": "TypeScript",
+  "summary": "Fix the priority queue so waiting jobs with the same priority are dispatched oldest first.",
+  "kind": "bug",
+  "entry": "src/dispatch/jobQueue.ts",
+  "steps": [
+    {
+      "title": "Trace the dispatch path",
+      "body": "Read README.md and follow DispatchService.dispatch into JobQueue.takeNext. Identify where enqueue records arrival order."
+    },
+    {
+      "title": "Reproduce the tie",
+      "body": "Run npm test. Compare the job IDs in the failing interleaved-priority assertions. The tests for strict priorities and an empty queue should pass."
+    },
+    {
+      "title": "Keep the first equal-priority candidate",
+      "body": "The pending array follows arrival order. In takeNext, replace the current selection only when a job has strictly higher priority. Rerun npm test to check ordering and removal across dispatch calls."
+    }
+  ]
+}

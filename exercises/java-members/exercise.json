@@ -1,0 +1,22 @@
+{
+  "id": "java-members",
+  "title": "Restrict the team directory response",
+  "language": "Java",
+  "summary": "Enforce an approved public response schema at the Spring Boot team directory boundary.",
+  "kind": "security",
+  "entry": "src/main/java/lab/members/MemberController.java",
+  "steps": [
+    {
+      "title": "Trace the response boundary",
+      "body": "Follow the member list from MemberRepository through MemberController to JSON. Identify the public fields in the README and keep the repository record available for internal use."
+    },
+    {
+      "title": "Review the approved contract",
+      "body": "Run the MockMvc contract tests. Directory entries must contain exactly id, displayName, and role. The array must retain the requested team’s member order and be empty when the team has no members."
+    },
+    {
+      "title": "Map to a typed response",
+      "body": "Define a response record with id, displayName, and role, then map each repository member to that record at the controller boundary. Re-run the strict JSON contract tests."
+    }
+  ]
+}

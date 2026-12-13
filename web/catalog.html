@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the HireCode exercise catalog by ticket, language, or task type.">
+  <title>Exercises | HireCode</title>
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/catalog.css">
+  <link rel="icon" href="/hirecode.svg">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
+  <script src="/catalog.js" defer></script>
+</head>
+<body class="catalog">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HireCode home"><span class="brand-mark" aria-hidden="true"></span>HireCode</a>
+      <div class="header-actions">
+        <a class="button secondary catalog-workbench" href="/workbench">Open workbench</a>
+        <button class="button secondary theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+      </div>
+    </div>
+  </header>
+  <main class="container catalog-main" id="main">
+    <h1>Exercise catalog</h1>
+    <p class="catalog-intro">Choose a ticket to investigate in the workbench.</p>
+    <form role="search" aria-label="Exercise catalog" action="/exercises" method="get">
+      <div class="catalog-search-field">
+        <label class="sr-only" for="exercise-search">Search exercises</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4 4"/>
+        </svg>
+        <input type="search" id="exercise-search" name="q" placeholder="Title, language, or task type" autocomplete="off">
+        <button class="text-button" type="button" id="clear-search" hidden>Clear search</button>
+      </div>
+      <div class="catalog-filters">
+        <div class="catalog-filter">
+          <label for="filter-language">Language</label>
+          <select id="filter-language" name="language" disabled>
+            <option value="">All languages</option>
+          </select>
+        </div>
+        <div class="catalog-filter">
+          <label for="filter-kind">Task type</label>
+          <select id="filter-kind" name="kind" disabled>
+            <option value="">All task types</option>
+          </select>
+        </div>
+        <div class="catalog-filter">
+          <label for="filter-difficulty">Difficulty</label>
+          <select id="filter-difficulty" name="difficulty" disabled>
+            <option value="">All difficulties</option>
+          </select>
+        </div>
+        <button class="text-button" type="button" id="clear-filters" hidden>Clear all</button>
+      </div>
+    </form>
+    <div class="catalog-toolbar">
+      <p class="catalog-status" id="catalog-status" role="status">Loading exercises…</p>
+      <a class="button secondary" id="import-exercise" href="/workbench?import=1" hidden>Import exercise</a>
+    </div>
+    <ul id="catalog-results" class="catalog-results" aria-label="Exercises" hidden></ul>
+    <div class="catalog-empty" id="catalog-empty" hidden>
+      <h2 id="empty-title"></h2>
+      <p id="empty-detail"></p>
+      <button class="button secondary" id="retry-catalog" type="button" hidden>Retry</button>
+    </div>
+  </main>
+  <dialog id="practice-mode" aria-labelledby="practice-mode-heading" aria-describedby="practice-ticket">
+    <div class="dialog-heading">
+      <h2 id="practice-mode-heading">Choose a practice mode</h2>
+      <form method="dialog">
+        <button class="text-button" type="submit" autofocus>Cancel</button>
+      </form>
+    </div>
+    <p id="practice-ticket"></p>
+    <div class="practice-options">
+      <button class="button secondary" id="start-full" type="button" aria-labelledby="start-full-label" aria-describedby="start-full-description">
+        <strong id="start-full-label">Ask &amp; Edit</strong>
+        <span id="start-full-description">Ask questions and request code edits.</span>
+      </button>
+      <button class="button secondary" id="start-guide" type="button" aria-labelledby="start-guide-label" aria-describedby="start-guide-description">
+        <strong id="start-guide-label">Guide only</strong>
+        <span id="start-guide-description">Get hints as you write your own fix.</span>
+      </button>
+    </div>
+  </dialog>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/" aria-label="HireCode home"><span class="brand-mark" aria-hidden="true"></span>HireCode</a>
+      <a href="/workbench">Open workbench <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

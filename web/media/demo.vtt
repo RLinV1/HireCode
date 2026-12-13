@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.553 --> 00:00:04.473
+Let's open the Python checkout exercise
+and see what the ticket says.
+
+00:00:06.704 --> 00:00:08.874
+Run the tests and watch one fail.
+
+00:00:09.283 --> 00:00:12.563
+This order hits the threshold,
+so shipping should be free.
+
+00:00:13.484 --> 00:00:16.644
+Open the Guided demo to see how
+the code handles that boundary.
+
+00:00:20.291 --> 00:00:25.131
+In shipping.py, change greater than
+to greater than or equal to.
+
+00:00:25.890 --> 00:00:29.240
+Now rerun the tests.
+All the checkout tests pass.

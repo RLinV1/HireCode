@@ -1,0 +1,22 @@
+{
+  "id": "python-transfers",
+  "title": "Keep inventory transfers safe to retry",
+  "language": "Python",
+  "summary": "Prevent a retried warehouse transfer from moving stock twice.",
+  "kind": "bug",
+  "entry": "transfers/service.py",
+  "steps": [
+    {
+      "title": "Trace the transfer",
+      "body": "Read README.md, then follow the route in transfers/routes.py to the stock update in transfers/service.py."
+    },
+    {
+      "title": "Reproduce the retry",
+      "body": "Run the public tests and compare the receipt and stock balances after both calls. Also check what happens when an existing request ID is reused with different transfer details."
+    },
+    {
+      "title": "Remember successful transfers",
+      "body": "Use the successful request ID to look up the original transfer and receipt before checking current stock. Record a request only after it succeeds, then run the full test suite."
+    }
+  ]
+}

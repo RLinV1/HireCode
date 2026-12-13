@@ -1,0 +1,11 @@
+{
+  "name": "typescript-search-exercise",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "tsc -p tsconfig.json && node --test test/searchCatalog.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}

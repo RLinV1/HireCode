@@ -1,0 +1,9 @@
+.lab-data/
+__pycache__/
+*.py[cod]
+node_modules/
+target/
+dist/
+.venv/
+.DS_Store
+debug.log
